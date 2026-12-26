@@ -116,6 +116,8 @@ case `uname` in
     
     # must be before source of oh-my-zsh
 #MIGHT NEED JAF    zstyle :omz:plugins:ssh-agent identities id_rsa
+zstyle ':completion:*:*:make:*' tag-order 'targets'
+autoload -U compinit && compinit
 esac
 
 source $ZSH/oh-my-zsh.sh
@@ -252,7 +254,7 @@ export PATH=$PATH:$JAVA_HOME/bin
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
-
+export PATH="$PATH:$HOME/.local/bin"
 export PATH="/usr/local/Cellar/php@7.4/7.4.33_1/bin:$PATH"
 
 # nvm through homebrew
@@ -261,8 +263,26 @@ export NVM_DIR="$HOME/.nvm"
  [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/usr/local/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
+# Auto-switch node version based on .nvmrc
+autoload -U add-zsh-hook
+load-nvmrc() {
+  local nvmrc_path="$(nvm_find_nvmrc)"
+  if [ -n "$nvmrc_path" ]; then
+    local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
+    if [ "$nvmrc_node_version" = "N/A" ]; then
+      nvm install
+    elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
+      nvm use
+    fi
+  fi
+}
+add-zsh-hook chpwd load-nvmrc
+load-nvmrc
+
 PATH="/home/jfrerich/perl5/bin${PATH:+:${PATH}}"; export PATH;
 PERL5LIB="/home/jfrerich/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
 PERL_LOCAL_LIB_ROOT="/home/jfrerich/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
 PERL_MB_OPT="--install_base \"/home/jfrerich/perl5\""; export PERL_MB_OPT;
 PERL_MM_OPT="INSTALL_BASE=/home/jfrerich/perl5"; export PERL_MM_OPT;
+
+eval "$(zoxide init --cmd cd zsh)"

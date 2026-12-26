@@ -12,5 +12,6 @@ if wezterm.target_triple == "x86_64-pc-windows-msvc" then
 end
 config.color_scheme = "Catppuccin Mocha"
 config.audible_bell = "Disabled"
+config.notification_handling = "NeverShow"
 
 return config
