@@ -7,7 +7,7 @@ fe() {
   local files
   IFS=$'\n' files=($(fzf --query="$1" --multi --select-1 --exit-0 --height 50%))
   # [[ -n "$files" ]] && ${EDITOR:-mvim} "${files[@]}"
-  [[ -n "$files" ]] && mvim "${files[@]}"
+  [[ -n "$files" ]] && ${EDITOR:-vim} "${files[@]}"
 }
 
 # Modified version where you can press

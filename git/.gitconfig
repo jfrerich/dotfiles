@@ -1,5 +1,5 @@
 [core]
-	excludesfile = /Users/j_honky/.gitignore_global
+	excludesfile = ~/.gitignore_global
 # [difftool "sourcetree"]
 	# cmd = opendiff \"$LOCAL\" \"$REMOTE\"
 	# path = 
@@ -13,18 +13,14 @@
 [user]
 	name = Jason Frerich
 	email = jasonfrerich@yahoo.com
-[commit]
-	template = /Users/j_honky/.stCommitMsg
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
 [difftool "vimdiff"]
-	cmd = mvimdiff -f -d \"$LOCAL\" \"$REMOTE\"
+	cmd = nvim -d \"$LOCAL\" \"$REMOTE\"
 [diff]
     tool = vimdiff
-[gui]
-	recentrepo = /Users/j_honky/go/src/github.com/mattermost/mattermost-plugin-demo
 [difftool]
 	prompt = false
